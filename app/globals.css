@@ -4,41 +4,45 @@
    BASE THEME TOKENS (Indigo — default)
    ========================================== */
 :root {
-  /* DARK MODE (Default) */
-  --bg:          #0a0a0f;
-  --surface:     #111118;
-  --surface-2:   #1a1a24;
-  --border:      #2a2a3a;
-  --border-hov:  #3a3a50;
+  /* DARK MODE (Default — Warm Charcoal Ledger) */
+  --bg:          #111110;
+  --surface:     #181816;
+  --surface-2:   #22221F;
+  --border:      #2D2D29;
+  --border-hov:  #3E3E38;
 
-  --text-1:      #f8fafc;
-  --text-2:      #94a3b8;
-  --text-3:      #64748b;
+  --text-1:      #F5F4F0;
+  --text-2:      #A8A69E;
+  --text-3:      #73716A;
 
-  --primary:         #6366f1;
-  --primary-hov:     #4f46e5;
-  --primary-light:   #818cf8;
-  --primary-glow:    rgba(99,102,241,0.3);
-  --primary-subtle:  rgba(99,102,241,0.15);
-  --primary-border:  rgba(99,102,241,0.2);
+  --primary:         #16A34A;
+  --primary-hov:     #15803D;
+  --primary-light:   #4ADE80;
+  --primary-glow:    rgba(22,163,74,0.22);
+  --primary-subtle:  rgba(22,163,74,0.12);
+  --primary-border:  rgba(22,163,74,0.25);
 
-  --accent:      #06b6d4;
-  --success:     #10b981;
-  --warning:     #f59e0b;
-  --danger:      #ef4444;
-  --info:        #3b82f6;
+  --accent:      #D97706;
+  --success:     #16A34A;
+  --warning:     #D97706;
+  --danger:      #DC2626;
+  --info:        #2563EB;
 }
 
 [data-mode="light"] {
-  --bg:          #f8fafc;
-  --surface:     #ffffff;
-  --surface-2:   #f1f5f9;
-  --border:      #e2e8f0;
-  --border-hov:  #cbd5e1;
+  --bg:          #FAF8F5;
+  --surface:     #FFFFFF;
+  --surface-2:   #F2EFE9;
+  --border:      #E5E0D8;
+  --border-hov:  #CFC8BC;
 
-  --text-1:      #0f172a;
-  --text-2:      #475569;
-  --text-3:      #64748b;
+  --text-1:      #181816;
+  --text-2:      #57554E;
+  --text-3:      #78756C;
+
+  --primary:         #15803D;
+  --primary-hov:     #166534;
+  --primary-light:   #22C55E;
 }
 
 /* ---- PURPLE theme ---- */

@@ -1,50 +1,70 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
-  ArrowRight, Zap, Shield, FileText, CreditCard, Bot,
-  BarChart3, Users, Folder, Clock, CheckCircle2, PlayCircle,
-  Sparkles, PenTool, LayoutDashboard, Calendar, Search,
-  Rocket, Phone, Star, User
+  ArrowRight, FileText, Clock, Users,
+  Check, PenTool, LayoutDashboard, ArrowUpRight, Receipt
 } from 'lucide-react'
 import { ModeToggle } from '@/components/mode-toggle'
 import { LandingProfileDropdown } from '@/components/landing-profile-dropdown'
-
 import { auth } from '@/auth'
 
 export const metadata: Metadata = {
-  title: 'Soloflow — Smart Invoicing, AI Proposals & Client Portal SaaS',
-  description: 'AI-powered invoicing and project suite for freelancers. Log billable hours, generate custom contracts, accept Razorpay payments, and stream GPT-4o proposals.',
+  title: 'Soloflow — Freelancer Billing, Time Ledger & Client Portal',
+  description: 'Independent billing, time-tracking, and client portal for freelancers. Log billable hours, draft proposals, and settle GST invoices via Razorpay.',
   alternates: {
     canonical: '/',
   },
 }
 
-// Section 4: Problem Data
-const problems = [
-  { icon: Search, title: 'Scattered Client Data', desc: 'Contact info lost in emails and notes' },
-  { icon: FileText, title: 'Manual Invoicing', desc: 'Hours wasted creating invoices in Word' },
-  { icon: Clock, title: 'Lost Billable Hours', desc: 'Forgetting to log time costs you money' },
-  { icon: CreditCard, title: 'Payment Chaos', desc: "Never sure what's been paid or what's overdue" },
-  { icon: BarChart3, title: 'Zero Revenue Visibility', desc: "No idea if you're actually profitable" },
-  { icon: LayoutDashboard, title: 'Tool Overload', desc: 'Paying for 5 different subscriptions' },
+const capabilities = [
+  {
+    icon: Users,
+    tag: '01 / CLIENTS',
+    title: 'Client & Project Directory',
+    desc: 'Keep contracts, billing contacts, GSTIN details, and project milestones in one structured record instead of scattered email threads.',
+  },
+  {
+    icon: Clock,
+    tag: '02 / TIME',
+    title: 'Billable Time Ledger',
+    desc: 'Log session hours against active projects with automatic hourly rate calculations ready to convert into invoice line items.',
+  },
+  {
+    icon: Receipt,
+    tag: '03 / BILLING',
+    title: 'GST Invoices & Razorpay',
+    desc: 'Generate clean PDF invoices with tax breakdowns and accept direct UPI, card, or netbanking settlements via Razorpay webhooks.',
+  },
+  {
+    icon: PenTool,
+    tag: '04 / PROPOSALS',
+    title: 'Scoped Proposal Drafting',
+    desc: 'Turn a short project brief into a structured scope of work, timeline, and milestone breakdown with streaming GPT-4o assistance.',
+  },
 ]
 
-// Section 5: Features Data
-const features = [
-  { icon: Users, title: 'Client Management', desc: 'Store details, contact history, quick search, notes', color: 'text-indigo-400', bg: 'bg-indigo-500/10', border: 'border-indigo-500/20' },
-  { icon: Folder, title: 'Project Tracking', desc: 'Organize projects, track status, budgets, milestones', color: 'text-violet-400', bg: 'bg-violet-500/10', border: 'border-violet-500/20' },
-  { icon: Clock, title: 'Time Tracking', desc: 'Log hours, billable tracking, timer, productivity insights', color: 'text-cyan-400', bg: 'bg-cyan-500/10', border: 'border-cyan-500/20' },
-  { icon: FileText, title: 'Smart Invoicing', desc: 'Professional invoices, PDF export, GST support, reminders', color: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20' },
-  { icon: CreditCard, title: 'Payment Tracking', desc: 'Track paid invoices, outstanding amounts, revenue reports', color: 'text-amber-400', bg: 'bg-amber-500/10', border: 'border-amber-500/20' },
-  { icon: Sparkles, title: 'AI Proposal Generator', desc: 'Generate proposals instantly, professional templates, save hours', color: 'text-purple-400', bg: 'bg-purple-500/10', border: 'border-purple-500/20', badge: 'NEW' },
+const workflowSteps = [
+  {
+    step: '01',
+    title: 'Scope & onboard the client',
+    desc: 'Create a client record, draft a milestone proposal, and lock in your hourly or fixed project rate.',
+  },
+  {
+    step: '02',
+    title: 'Log billable work',
+    desc: 'Track hours per deliverable. Unbilled time stays queued so nothing slips through at month-end.',
+  },
+  {
+    step: '03',
+    title: 'Issue & settle the invoice',
+    desc: 'Convert logged hours into a GST-ready invoice. Clients pay online via Razorpay and status updates automatically.',
+  },
 ]
 
-// Section 8: AI Tools Data
-const aiTools = [
-  { icon: Sparkles, title: 'Proposal Generator', desc: 'Generate winning proposals in seconds tailored to the client.' },
-  { icon: LayoutDashboard, title: 'Project Scope Builder', desc: 'Auto-generate detailed requirements from a brief.' },
-  { icon: PenTool, title: 'Client Response Writer', desc: 'Professional replies crafted instantly for tough emails.' },
-  { icon: FileText, title: 'Invoice Description AI', desc: 'Smart line item suggestions based on your logged time.' },
+const sampleInvoices = [
+  { id: 'INV-2026-041', client: 'Kora Studio', project: 'Design System Audit', amount: '₹48,500', status: 'Paid', date: 'Nov 24' },
+  { id: 'INV-2026-042', client: 'Verve Logistics', project: 'API Integration Sprint', amount: '₹72,000', status: 'Pending', date: 'Due Dec 02' },
+  { id: 'INV-2026-043', client: 'Northstar Labs', project: 'Frontend Retainer', amount: '₹35,000', status: 'Draft', date: '18.5 hrs' },
 ]
 
 export default async function LandingPage() {
@@ -52,503 +72,338 @@ export default async function LandingPage() {
 
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--text-1)] selection:bg-[var(--primary)]/20 antialiased overflow-x-hidden">
-      
-      {/* 1. STICKY NAVBAR */}
-      <nav className="fixed top-0 w-full z-50 bg-[var(--surface)]/80 backdrop-blur-md border-b border-[var(--border)] shadow-sm transition-all">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Zap className="w-5 h-5 text-[var(--primary)] fill-[var(--primary)]" />
-            <span className="text-xl font-extrabold tracking-tight text-[var(--text-1)]">Soloflow</span>
-          </div>
-          <div className="hidden md:flex items-center gap-8">
-            <a href="#features" className="text-sm font-semibold text-[var(--text-2)] hover:text-[var(--primary)] transition-colors">Features</a>
-            <a href="#pricing" className="text-sm font-semibold text-[var(--text-2)] hover:text-[var(--primary)] transition-colors">Pricing</a>
-            <a href="#ai-tools" className="text-sm font-semibold text-[var(--primary)] border-b-2 border-[var(--primary)] pb-0.5">AI Tools</a>
-            <a href="#" className="text-sm font-semibold text-[var(--text-2)] hover:text-[var(--primary)] transition-colors">Blog</a>
-          </div>
-          <div className="flex items-center gap-4">
+      {/* 1. NAVIGATION */}
+      <header className="sticky top-0 z-50 bg-[var(--bg)]/95 backdrop-blur-sm border-b border-[var(--border)]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2.5">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="25" height="25" rx="6" fill="var(--surface)" stroke="var(--border-hov)" strokeWidth="1.5" />
+              <path d="M8 9.5H20M8 14H15.5M8 18.5H12" stroke="var(--text-1)" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="19" cy="18.5" r="2.5" fill="var(--primary)" />
+            </svg>
+            <span className="text-lg font-bold tracking-tight text-[var(--text-1)]">Soloflow</span>
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[var(--text-2)]">
+            <a href="#capabilities" className="hover:text-[var(--text-1)] transition-colors">Capabilities</a>
+            <a href="#workflow" className="hover:text-[var(--text-1)] transition-colors">Workflow</a>
+            <a href="#pricing" className="hover:text-[var(--text-1)] transition-colors">Pricing</a>
+          </nav>
+
+          <div className="flex items-center gap-3">
             <ModeToggle />
             {session?.user ? (
-                <LandingProfileDropdown user={session.user} />
+              <LandingProfileDropdown user={session.user} />
             ) : (
               <>
-                <Link href="/login" className="hidden sm:block text-sm font-semibold text-[var(--text-2)] hover:text-[var(--text-1)] transition-colors">Sign In</Link>
-                <Link href="/register" className="bg-[var(--primary)] hover:bg-[var(--primary)]/90 text-white px-5 py-2.5 rounded-lg font-semibold text-sm shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center gap-1.5">
-                  Start Free <ArrowRight className="w-4 h-4" />
+                <Link href="/login" className="hidden sm:inline-block text-sm font-medium text-[var(--text-2)] hover:text-[var(--text-1)] transition-colors px-2">
+                  Sign in
+                </Link>
+                <Link
+                  href="/register"
+                  className="bg-[var(--primary)] hover:bg-[var(--primary-hov)] text-white px-4 py-2 rounded-lg font-medium text-sm transition-colors inline-flex items-center gap-1.5"
+                >
+                  Open Workspace <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </>
             )}
           </div>
         </div>
-      </nav>
+      </header>
 
-      {/* 2. HERO SECTION */}
-      <section className="relative pt-40 pb-24 px-6 overflow-hidden bg-[var(--bg)]">
-        {/* Subtle Background Blobs */}
-        <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-[var(--primary)]/10 rounded-full blur-[100px] pointer-events-none" />
-        <div className="absolute top-[20%] right-[-5%] w-[400px] h-[400px] bg-violet-500/10 rounded-full blur-[100px] pointer-events-none" />
+      {/* 2. EDITORIAL HERO */}
+      <section className="pt-16 pb-20 sm:pt-24 sm:pb-28 px-5 sm:px-8 border-b border-[var(--border)]">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <p className="font-mono text-xs uppercase tracking-widest text-[var(--primary)]">
+              Freelancer Billing & Client Ledger
+            </p>
 
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--primary)]/10 border border-[var(--primary)]/20 text-[var(--primary)] text-sm font-semibold mb-8 shadow-sm">
-            <Sparkles className="w-4 h-4 text-[var(--primary)]" />
-            Now with AI Proposal Generator
-          </div>
+            <h1 className="font-[family-name:var(--font-serif)] text-4xl sm:text-5xl lg:text-[58px] leading-[1.06] tracking-[-0.015em] text-[var(--text-1)]">
+              Client billing, time logs, and proposals — <span className="italic text-[var(--primary)]">settled in one ledger.</span>
+            </h1>
 
-          <h1 className="text-5xl sm:text-6xl md:text-[80px] leading-[1.1] font-extrabold tracking-tight mb-6 text-[var(--text-1)]">
-            Run Your Freelance Business From <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--primary)] via-violet-500 to-cyan-500">One Dashboard</span>
-          </h1>
+            <p className="text-base sm:text-lg text-[var(--text-2)] max-w-xl leading-relaxed">
+              Built for independent developers, designers, and consultants. Track billable hours, draft scoped proposals, issue GST-ready PDF invoices, and collect Razorpay payments without juggling five subscriptions.
+            </p>
 
-          <p className="text-lg md:text-xl text-[var(--text-2)] mb-10 max-w-2xl mx-auto leading-relaxed">
-            Manage clients, track projects, log billable hours, generate invoices, receive payments, and monitor revenue — all in one powerful workspace.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            {session?.user ? (
-              <Link href="/dashboard" className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white rounded-xl font-semibold shadow-[0_4px_14px_0_rgba(79,70,229,0.39)] hover:shadow-[0_6px_20px_rgba(79,70,229,0.23)] transition-all hover:scale-105 flex items-center justify-center gap-2 text-lg">
-                <LayoutDashboard className="w-5 h-5" /> Go to Dashboard
-              </Link>
-            ) : (
-              <Link href="/register" className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white rounded-xl font-semibold shadow-[0_4px_14px_0_rgba(79,70,229,0.39)] hover:shadow-[0_6px_20px_rgba(79,70,229,0.23)] transition-all hover:scale-105 flex items-center justify-center gap-2 text-lg">
-                <Rocket className="w-5 h-5" /> Start Free <span className="text-sm opacity-80 font-normal ml-1">— No credit card needed</span>
-              </Link>
-            )}
-            <button className="w-full sm:w-auto px-8 py-4 bg-[var(--surface)] border border-[var(--border)] hover:bg-[var(--surface-2)] text-[var(--text-1)] rounded-xl font-semibold transition-all hover:scale-105 flex items-center justify-center gap-2 text-lg shadow-sm">
-              <PlayCircle className="w-5 h-5 text-[var(--text-3)]" /> Watch Demo
-            </button>
-          </div>
-
-          <p className="mt-8 text-sm font-medium text-[var(--text-3)] flex items-center justify-center gap-2">
-            <span className="flex text-amber-400">
-              {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-amber-400" />)}
-            </span>
-            Trusted by 10,000+ freelancers worldwide
-          </p>
-        </div>
-
-        {/* Dashboard Mockup */}
-        <div className="mt-20 max-w-6xl mx-auto relative z-10 perspective-1000 px-4">
-          <div className="rounded-2xl overflow-hidden shadow-2xl border border-[var(--border)] bg-[#0F172A] transform rotate-x-2 hover:rotate-x-0 transition-transform duration-700">
-            {/* Browser Header */}
-            <div className="bg-[var(--surface-2)] px-4 py-3 flex items-center gap-2 border-b border-[var(--border)]">
-              <div className="w-3 h-3 rounded-full bg-rose-500" />
-              <div className="w-3 h-3 rounded-full bg-amber-500" />
-              <div className="w-3 h-3 rounded-full bg-emerald-500" />
-              <div className="mx-auto text-xs text-[var(--text-3)] font-medium px-4 py-1 bg-[var(--surface)] rounded-md border border-[var(--border)]">app.soloflow.com</div>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+              {session?.user ? (
+                <Link
+                  href="/dashboard"
+                  className="px-6 py-3 bg-[var(--primary)] hover:bg-[var(--primary-hov)] text-white rounded-lg font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
+                >
+                  <LayoutDashboard className="w-4 h-4" /> Go to Dashboard
+                </Link>
+              ) : (
+                <Link
+                  href="/register"
+                  className="px-6 py-3 bg-[var(--primary)] hover:bg-[var(--primary-hov)] text-white rounded-lg font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
+                >
+                  Create Free Account <ArrowRight className="w-4 h-4" />
+                </Link>
+              )}
+              <a
+                href="#workflow"
+                className="px-6 py-3 bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--border-hov)] text-[var(--text-1)] rounded-lg font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
+              >
+                See how it works
+              </a>
             </div>
-            
-            {/* Fake Dashboard Body */}
-            <div className="h-[400px] md:h-[600px] bg-[var(--bg)] relative overflow-hidden flex">
-              
-              {/* UI Wireframe: Sidebar */}
-              <div className="w-64 bg-[var(--surface)] border-r border-[var(--border)] p-4 hidden md:block opacity-50 grayscale">
-                <div className="flex items-center gap-2 mb-8 px-2">
-                  <div className="w-6 h-6 rounded-md bg-[var(--primary)]/20" />
-                  <div className="w-24 h-4 rounded bg-[var(--surface-2)]" />
+
+            <div className="pt-4 border-t border-[var(--border)] flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-[var(--text-3)]">
+              <span>Next.js 15 + PostgreSQL</span>
+              <span>·</span>
+              <span>Razorpay Webhooks</span>
+              <span>·</span>
+              <span>GST PDF Export</span>
+            </div>
+          </div>
+
+          {/* Realistic Studio Ledger Preview */}
+          <div className="lg:col-span-6">
+            <div className="rounded-xl border border-[var(--border-hov)] bg-[var(--surface)] overflow-hidden shadow-lg">
+              <div className="px-5 py-3.5 border-b border-[var(--border)] bg-[var(--surface-2)] flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <FileText className="w-4 h-4 text-[var(--primary)]" />
+                  <span className="font-mono text-xs font-medium text-[var(--text-1)]">ledger / november-2026</span>
                 </div>
-                <div className="space-y-2">
-                  <div className="h-8 rounded bg-[var(--primary)]/10" />
-                  <div className="h-8 rounded bg-[var(--surface-2)]" />
-                  <div className="h-8 rounded bg-[var(--surface-2)]" />
-                  <div className="h-8 rounded bg-[var(--surface-2)]" />
-                </div>
+                <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--primary-subtle)] text-[var(--primary)] border border-[var(--primary-border)]">
+                  Razorpay Live
+                </span>
               </div>
 
-              {/* UI Wireframe: Main Content */}
-              <div className="flex-1 flex flex-col opacity-50 grayscale">
-                <div className="h-16 border-b border-[var(--border)] bg-[var(--surface)]/50 flex items-center justify-between px-6">
-                   <div className="w-32 h-4 rounded bg-[var(--surface-2)]" />
-                   <div className="w-8 h-8 rounded-full bg-[var(--surface-2)]" />
-                </div>
-                <div className="p-6">
-                  <div className="grid grid-cols-3 gap-4 mb-6">
-                    <div className="h-24 rounded-xl bg-[var(--surface)] border border-[var(--border)] p-4 flex flex-col justify-between">
-                      <div className="w-20 h-3 rounded bg-[var(--surface-2)]" />
-                      <div className="w-24 h-6 rounded bg-[var(--text-1)]/20" />
-                      <div className="w-16 h-2 rounded bg-emerald-500/20" />
-                    </div>
-                    <div className="h-24 rounded-xl bg-[var(--surface)] border border-[var(--border)] p-4 flex flex-col justify-between">
-                      <div className="w-20 h-3 rounded bg-[var(--surface-2)]" />
-                      <div className="w-24 h-6 rounded bg-[var(--text-1)]/20" />
-                      <div className="w-16 h-2 rounded bg-amber-500/20" />
-                    </div>
-                    <div className="h-24 rounded-xl bg-[var(--surface)] border border-[var(--border)] p-4 flex flex-col justify-between">
-                      <div className="w-20 h-3 rounded bg-[var(--surface-2)]" />
-                      <div className="w-24 h-6 rounded bg-[var(--text-1)]/20" />
-                      <div className="w-16 h-2 rounded bg-[var(--primary)]/20" />
-                    </div>
+              <div className="p-5 space-y-5">
+                {/* Summary Row */}
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--bg)]">
+                    <p className="text-[11px] font-mono uppercase text-[var(--text-3)]">Collected</p>
+                    <p className="text-lg sm:text-xl font-bold font-mono text-[var(--text-1)] mt-1">₹1,42,500</p>
                   </div>
-                  <div className="grid grid-cols-3 gap-6">
-                    <div className="col-span-2 h-64 rounded-xl bg-[var(--surface)] border border-[var(--border)] p-4 flex flex-col">
-                      <div className="w-32 h-4 rounded bg-[var(--surface-2)] mb-4" />
-                      <div className="flex-1 flex items-end gap-2">
-                        {[40, 70, 45, 90, 65, 120, 85].map((h, i) => (
-                          <div key={i} className="flex-1 bg-[var(--primary)]/20 rounded-t-sm" style={{ height: `${(h/120)*100}%` }} />
-                        ))}
-                      </div>
-                    </div>
-                    <div className="h-64 rounded-xl bg-[var(--surface)] border border-[var(--border)] p-4">
-                      <div className="w-24 h-4 rounded bg-[var(--surface-2)] mb-6" />
-                      <div className="space-y-4">
-                        {[1, 2, 3, 4].map(i => (
-                          <div key={i} className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-full bg-[var(--surface-2)]" />
-                            <div className="space-y-1.5 flex-1">
-                              <div className="w-full h-2 rounded bg-[var(--surface-2)]" />
-                              <div className="w-1/2 h-2 rounded bg-[var(--surface-2)]" />
-                            </div>
+                  <div className="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--bg)]">
+                    <p className="text-[11px] font-mono uppercase text-[var(--text-3)]">Outstanding</p>
+                    <p className="text-lg sm:text-xl font-bold font-mono text-[var(--accent)] mt-1">₹72,000</p>
+                  </div>
+                  <div className="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--bg)]">
+                    <p className="text-[11px] font-mono uppercase text-[var(--text-3)]">Unbilled</p>
+                    <p className="text-lg sm:text-xl font-bold font-mono text-[var(--text-1)] mt-1">18.5 hrs</p>
+                  </div>
+                </div>
+
+                {/* Invoice Table */}
+                <div className="rounded-lg border border-[var(--border)] overflow-hidden">
+                  <div className="px-4 py-2.5 bg-[var(--surface-2)] border-b border-[var(--border)] flex items-center justify-between text-[11px] font-mono uppercase text-[var(--text-3)]">
+                    <span>Recent Invoices</span>
+                    <span>Settlement</span>
+                  </div>
+                  <div className="divide-y divide-[var(--border)] bg-[var(--bg)]">
+                    {sampleInvoices.map((inv) => (
+                      <div key={inv.id} className="px-4 py-3 flex items-center justify-between gap-3 text-sm">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="font-mono text-xs text-[var(--text-3)]">{inv.id}</span>
+                            <span className="font-medium text-[var(--text-1)] truncate">{inv.client}</span>
                           </div>
-                        ))}
+                          <p className="text-xs text-[var(--text-3)] truncate mt-0.5">{inv.project} · {inv.date}</p>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <p className="font-mono font-semibold text-[var(--text-1)]">{inv.amount}</p>
+                          <span
+                            className={`inline-block font-mono text-[10px] px-1.5 py-0.5 rounded mt-0.5 ${
+                              inv.status === 'Paid'
+                                ? 'bg-[var(--primary-subtle)] text-[var(--primary)]'
+                                : inv.status === 'Pending'
+                                ? 'bg-amber-500/10 text-[var(--accent)]'
+                                : 'bg-[var(--surface-2)] text-[var(--text-3)]'
+                            }`}
+                          >
+                            {inv.status}
+                          </span>
+                        </div>
                       </div>
-                    </div>
+                    ))}
                   </div>
                 </div>
               </div>
-
-              {/* Dynamic Overlay overlaying the wireframe */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg)] via-transparent to-transparent pointer-events-none" />
-              <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] bg-opacity-5 pointer-events-none mix-blend-overlay" />
-              
-              {/* Floating Cards (Glassmorphism) */}
-              <div className="absolute bottom-16 left-4 md:left-12 glass border border-[var(--border)] p-4 rounded-xl shadow-2xl flex items-center gap-4 animate-bounce" style={{ animationDuration: '4s' }}>
-                <div className="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-500"><CheckCircle2 className="w-6 h-6" /></div>
-                <div>
-                  <p className="text-[var(--text-1)] font-semibold text-sm">Invoice Paid</p>
-                  <p className="text-[var(--text-3)] text-xs">₹25,000 • Acme Corp</p>
-                </div>
-              </div>
-
-              <div className="absolute top-24 right-4 md:right-16 glass border border-[var(--primary)]/30 p-4 rounded-xl shadow-2xl flex items-center gap-4 animate-bounce" style={{ animationDuration: '5s', animationDelay: '1s' }}>
-                <div className="w-10 h-10 rounded-full bg-[var(--primary)]/20 flex items-center justify-center text-[var(--primary)]"><Sparkles className="w-5 h-5" /></div>
-                <div>
-                  <p className="text-[var(--text-1)] font-semibold text-sm">AI Proposal Ready</p>
-                  <p className="text-[var(--text-3)] text-xs">E-commerce Redesign</p>
-                </div>
-              </div>
-
-              <div className="absolute bottom-32 right-8 md:right-32 glass border border-[var(--border)] p-4 rounded-xl shadow-2xl flex items-center gap-4 animate-bounce" style={{ animationDuration: '4.5s', animationDelay: '0.5s' }}>
-                <div className="w-10 h-10 rounded-full bg-[var(--primary)]/20 flex items-center justify-center text-[var(--primary)]"><Users className="w-5 h-5" /></div>
-                <div>
-                  <p className="text-[var(--text-1)] font-semibold text-sm">New Client Added</p>
-                  <p className="text-[var(--text-3)] text-xs">Stark Industries</p>
-                </div>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. SOCIAL PROOF STRIP */}
-      <section className="bg-[var(--surface)] py-12 border-y border-[var(--border)]">
-        <div className="max-w-7xl mx-auto px-6">
-          <p className="text-center text-sm font-semibold text-[var(--text-3)] uppercase tracking-wider mb-8">Trusted By Modern Freelancers Across Industries</p>
-          <div className="flex flex-wrap justify-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
-            {['Developer', 'Designer', 'Writer', 'Consultant', 'Video Editor', 'Marketer'].map((role) => (
-              <div key={role} className="flex items-center gap-2 font-bold text-[var(--text-1)] text-lg">
-                <div className="w-8 h-8 rounded-lg bg-[var(--surface-2)] flex items-center justify-center">
-                  <div className="w-4 h-4 bg-[var(--text-3)] rounded-sm" />
+      {/* 3. CAPABILITIES */}
+      <section id="capabilities" className="py-20 px-5 sm:px-8 border-b border-[var(--border)] bg-[var(--surface)]">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-2xl mb-14">
+            <p className="font-mono text-xs uppercase tracking-widest text-[var(--primary)] mb-2">Core Modules</p>
+            <h2 className="font-[family-name:var(--font-serif)] text-3xl sm:text-4xl text-[var(--text-1)] tracking-tight">
+              Everything you need to quote, track, and get paid.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {capabilities.map((item) => (
+              <div
+                key={item.title}
+                className="p-6 sm:p-7 rounded-xl border border-[var(--border)] bg-[var(--bg)] flex flex-col justify-between gap-4"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs text-[var(--text-3)]">{item.tag}</span>
+                  <item.icon className="w-5 h-5 text-[var(--primary)]" />
                 </div>
-                {role}
+                <div>
+                  <h3 className="text-lg font-semibold text-[var(--text-1)] mb-2">{item.title}</h3>
+                  <p className="text-sm text-[var(--text-2)] leading-relaxed">{item.desc}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. PROBLEM SECTION */}
-      <section className="py-24 px-6 bg-[var(--bg)] relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-red-500/10 rounded-full blur-[100px] pointer-events-none" />
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center mb-16">
-            <span className="text-red-500 font-semibold tracking-wider uppercase text-sm mb-2 block">The Problem</span>
-            <h2 className="text-4xl md:text-5xl font-extrabold mb-4 text-[var(--text-1)]">Freelancers Waste Hours Managing Business</h2>
-            <p className="text-lg text-[var(--text-2)] max-w-2xl mx-auto">Without the right tools, you&apos;re losing money and time every single day.</p>
+      {/* 4. WORKFLOW */}
+      <section id="workflow" className="py-20 px-5 sm:px-8 border-b border-[var(--border)]">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-2xl mb-14">
+            <p className="font-mono text-xs uppercase tracking-widest text-[var(--primary)] mb-2">How It Works</p>
+            <h2 className="font-[family-name:var(--font-serif)] text-3xl sm:text-4xl text-[var(--text-1)] tracking-tight">
+              From project brief to settled payment in three steps.
+            </h2>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {problems.map((prob) => (
-              <div key={prob.title} className="bg-[var(--surface)] border border-[var(--border)] p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
-                <div className="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center mb-4">
-                  <prob.icon className="w-6 h-6 text-red-500" />
-                </div>
-                <h3 className="text-xl font-bold text-[var(--text-1)] mb-2">{prob.title}</h3>
-                <p className="text-[var(--text-2)]">{prob.desc}</p>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {workflowSteps.map((s) => (
+              <div key={s.step} className="p-6 rounded-xl border border-[var(--border)] bg-[var(--surface)] space-y-3">
+                <span className="font-mono text-xs font-semibold text-[var(--primary)]">STEP {s.step}</span>
+                <h3 className="text-lg font-semibold text-[var(--text-1)]">{s.title}</h3>
+                <p className="text-sm text-[var(--text-2)] leading-relaxed">{s.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. SOLUTION / FEATURES SECTION */}
-      <section id="features" className="py-24 px-6 bg-[var(--surface)] border-t border-[var(--border)]">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <span className="text-[var(--primary)] font-semibold tracking-wider uppercase text-sm mb-2 block">The Solution</span>
-            <h2 className="text-4xl md:text-5xl font-extrabold mb-4 text-[var(--text-1)]">Everything Your Freelance Business Needs</h2>
-            <p className="text-lg text-[var(--text-2)] max-w-2xl mx-auto">One platform that replaces 5 tools and saves you hours every week.</p>
+      {/* 5. PRICING */}
+      <section id="pricing" className="py-20 px-5 sm:px-8 border-b border-[var(--border)] bg-[var(--surface)]">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-2xl mb-14">
+            <p className="font-mono text-xs uppercase tracking-widest text-[var(--primary)] mb-2">Pricing</p>
+            <h2 className="font-[family-name:var(--font-serif)] text-3xl sm:text-4xl text-[var(--text-1)] tracking-tight">
+              Simple plans for solo operators and small studios.
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {features.map((feat) => (
-              <div key={feat.title} className="bg-[var(--bg)] border border-[var(--border)] p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all hover:-translate-y-1 relative">
-                {feat.badge && (
-                  <span className="absolute top-6 right-6 bg-[var(--primary)]/20 text-[var(--primary)] text-xs font-bold px-2 py-1 rounded-md">
-                    {feat.badge}
-                  </span>
-                )}
-                <div className={`w-14 h-14 rounded-2xl ${feat.bg} flex items-center justify-center mb-6`}>
-                  <feat.icon className={`w-7 h-7 ${feat.color}`} />
-                </div>
-                <h3 className="text-2xl font-bold text-[var(--text-1)] mb-3">{feat.title}</h3>
-                <p className="text-[var(--text-2)] leading-relaxed">{feat.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. WORKFLOW SECTION */}
-      <section className="py-24 px-6 bg-[var(--surface-2)] text-[var(--text-1)] overflow-hidden relative">
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10" />
-        <div className="max-w-7xl mx-auto relative z-10 text-center">
-          <h2 className="text-4xl md:text-5xl font-extrabold mb-4">Your Entire Business Workflow, Simplified</h2>
-          <p className="text-lg text-[var(--text-2)] max-w-2xl mx-auto mb-20">From first client contact to final payment — Soloflow handles it all.</p>
-
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-0 relative">
-            {/* Connecting line for desktop */}
-            <div className="hidden md:block absolute top-12 left-10 right-10 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500 opacity-30 rounded-full" />
-            
-            {[
-              { icon: Users, label: 'Add Client' },
-              { icon: Folder, label: 'Create Project' },
-              { icon: Clock, label: 'Track Time' },
-              { icon: FileText, label: 'Generate Invoice' },
-              { icon: CreditCard, label: 'Receive Payment' },
-              { icon: BarChart3, label: 'Analyze Revenue' },
-            ].map((step, i) => (
-              <div key={step.label} className="flex flex-col items-center relative z-10 group">
-                <div className="w-24 h-24 rounded-full bg-[var(--bg)] border-4 border-[var(--surface-2)] flex items-center justify-center mb-4 shadow-xl group-hover:scale-110 group-hover:bg-[var(--primary)] transition-all duration-300">
-                  <step.icon className="w-10 h-10 text-[var(--text-3)] group-hover:text-white" />
-                </div>
-                <h4 className="font-bold text-lg">{step.label}</h4>
-                <p className="text-[var(--text-3)] text-sm mt-1">Step 0{i + 1}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. STATISTICS SECTION */}
-      <section className="py-20 px-6 bg-[var(--bg)] border-b border-[var(--border)]">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-[var(--border)]">
-            {[
-              { num: '10,000+', label: 'Invoices Generated' },
-              { num: '₹5M+', label: 'Payments Tracked' },
-              { num: '50,000+', label: 'Hours Logged' },
-              { num: '98%', label: 'User Satisfaction' },
-            ].map((stat) => (
-              <div key={stat.label} className="text-center px-4">
-                <div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[var(--primary)] to-cyan-500 mb-2">
-                  {stat.num}
-                </div>
-                <div className="text-[var(--text-3)] font-semibold uppercase tracking-wider text-sm">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 8. AI TOOLS SECTION */}
-      <section id="ai-tools" className="py-24 px-6 bg-[var(--surface)] relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[var(--primary)]/10 rounded-full blur-[100px] pointer-events-none" />
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="flex flex-col md:flex-row items-end justify-between mb-16 gap-6">
-            <div>
-              <span className="inline-flex items-center gap-1.5 text-[var(--primary)] font-bold tracking-wider uppercase text-sm mb-2">
-                <Bot className="w-4 h-4" /> Powered by GPT-4o
-              </span>
-              <h2 className="text-4xl md:text-5xl font-extrabold mb-4 text-[var(--text-1)]">Work Smarter With AI</h2>
-              <p className="text-lg text-[var(--text-2)] max-w-xl">Let AI handle the writing, formatting, and heavy lifting so you can focus on doing the actual work.</p>
-            </div>
-            <Link href="/register" className="px-6 py-3 bg-[var(--surface-2)] hover:bg-[var(--border)] border border-[var(--border)] text-[var(--text-1)] rounded-xl font-bold transition-colors shadow-sm whitespace-nowrap">
-              Try AI Tools Free →
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {aiTools.map((tool) => (
-              <div key={tool.title} className="bg-[var(--bg)] backdrop-blur-sm rounded-2xl p-6 border border-[var(--border)] border-t-4 border-t-[var(--primary)] hover:-translate-y-1 transition-transform shadow-xl">
-                <div className="w-10 h-10 rounded-lg bg-[var(--primary)]/20 flex items-center justify-center mb-4">
-                  <tool.icon className="w-5 h-5 text-[var(--primary)]" />
-                </div>
-                <h3 className="font-bold text-lg text-[var(--text-1)] mb-2">{tool.title}</h3>
-                <p className="text-[var(--text-2)] text-sm leading-relaxed">{tool.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 9. PRICING SECTION */}
-      <section id="pricing" className="py-24 px-6 bg-[var(--bg)]">
-        <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-extrabold mb-4 text-[var(--text-1)]">Simple, Transparent Pricing</h2>
-          <p className="text-lg text-[var(--text-2)] mb-12">No hidden fees. Cancel anytime. Start for free.</p>
-
-          <div className="flex justify-center mb-16">
-            <div className="bg-[var(--surface-2)] p-1 rounded-xl inline-flex items-center">
-              <button className="px-6 py-2.5 bg-[var(--surface)] shadow-sm rounded-lg font-bold text-[var(--text-1)] border border-[var(--border)]">Monthly</button>
-              <button className="px-6 py-2.5 rounded-lg font-bold text-[var(--text-3)] hover:text-[var(--text-1)]">Annually <span className="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full ml-1">Save 20%</span></button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto text-left">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Starter */}
-            <div className="p-8 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
-              <h3 className="text-2xl font-bold text-[var(--text-1)] mb-2">Starter</h3>
-              <div className="flex items-end gap-1 mb-6">
-                <span className="text-4xl font-black">₹0</span><span className="text-[var(--text-3)] mb-1">/month</span>
+            <div className="p-7 rounded-xl border border-[var(--border)] bg-[var(--bg)] flex flex-col justify-between">
+              <div>
+                <h3 className="text-lg font-semibold text-[var(--text-1)]">Starter</h3>
+                <div className="flex items-baseline gap-1 mt-3 mb-4">
+                  <span className="text-3xl font-bold font-mono">₹0</span>
+                  <span className="text-sm text-[var(--text-3)]">/month</span>
+                </div>
+                <p className="text-sm text-[var(--text-2)] pb-6 border-b border-[var(--border)]">
+                  For independent freelancers managing their first recurring clients.
+                </p>
+                <ul className="space-y-3 my-6 text-sm text-[var(--text-2)]">
+                  {['Up to 5 active clients', 'Unlimited PDF invoices', 'Time log tracking', 'Client portal access'].map((f) => (
+                    <li key={f} className="flex items-center gap-2.5">
+                      <Check className="w-4 h-4 text-[var(--primary)] shrink-0" /> {f}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p className="text-[var(--text-2)] mb-8 pb-8 border-b border-[var(--border)]">Perfect for freelancers just starting out.</p>
-              <ul className="space-y-4 mb-8">
-                {['Up to 5 clients', 'Unlimited invoices', 'Time tracking', 'Basic dashboard', 'Email support'].map(f => (
-                  <li key={f} className="flex items-center gap-3 text-[var(--text-2)] font-medium"><CheckCircle2 className="w-5 h-5 text-[var(--primary)]" /> {f}</li>
-                ))}
-              </ul>
-              <Link href="/register" className="block w-full py-3.5 px-4 text-center rounded-xl border-2 border-[var(--border)] text-[var(--text-2)] font-bold hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors">Get Started Free</Link>
+              <Link
+                href="/register"
+                className="block w-full py-2.5 px-4 text-center rounded-lg border border-[var(--border-hov)] text-[var(--text-1)] font-medium text-sm hover:bg-[var(--surface-2)] transition-colors"
+              >
+                Start Free
+              </Link>
             </div>
 
             {/* Pro */}
-            <div className="p-8 rounded-3xl border-2 border-[var(--primary)] bg-[var(--surface)] shadow-[0_0_40px_-10px_rgba(79,70,229,0.2)] relative transform md:-translate-y-4">
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[var(--primary)] text-white px-4 py-1 rounded-full text-sm font-bold tracking-wide">MOST POPULAR</div>
-              <h3 className="text-2xl font-bold text-[var(--text-1)] mb-2">Professional</h3>
-              <div className="flex items-end gap-1 mb-6">
-                <span className="text-4xl font-black">₹499</span><span className="text-[var(--text-3)] mb-1">/month</span>
+            <div className="p-7 rounded-xl border-2 border-[var(--primary)] bg-[var(--bg)] flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between">
+                  <h3 className="text-lg font-semibold text-[var(--text-1)]">Studio</h3>
+                  <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--primary-subtle)] text-[var(--primary)]">
+                    Recommended
+                  </span>
+                </div>
+                <div className="flex items-baseline gap-1 mt-3 mb-4">
+                  <span className="text-3xl font-bold font-mono">₹499</span>
+                  <span className="text-sm text-[var(--text-3)]">/month</span>
+                </div>
+                <p className="text-sm text-[var(--text-2)] pb-6 border-b border-[var(--border)]">
+                  Full billing automation, GPT-4o proposals, and Razorpay settlements.
+                </p>
+                <ul className="space-y-3 my-6 text-sm text-[var(--text-2)]">
+                  {['Unlimited clients & projects', 'Streaming GPT-4o proposals', 'Razorpay payment links', 'GST breakdown & analytics'].map((f) => (
+                    <li key={f} className="flex items-center gap-2.5">
+                      <Check className="w-4 h-4 text-[var(--primary)] shrink-0" /> {f}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p className="text-[var(--text-2)] mb-8 pb-8 border-b border-[var(--border)]">Everything you need to scale your business.</p>
-              <ul className="space-y-4 mb-8">
-                {['Unlimited clients', 'AI proposal generator', 'Advanced analytics', 'Payment tracking', 'PDF export', 'Priority support'].map(f => (
-                  <li key={f} className="flex items-center gap-3 text-[var(--text-2)] font-medium"><CheckCircle2 className="w-5 h-5 text-[var(--primary)]" /> {f}</li>
-                ))}
-              </ul>
-              <Link href="/register" className="block w-full py-3.5 px-4 text-center rounded-xl bg-[var(--primary)] text-white font-bold hover:bg-[var(--primary)]/90 shadow-md transition-colors">Start 14-Day Free Trial</Link>
+              <Link
+                href="/register"
+                className="block w-full py-2.5 px-4 text-center rounded-lg bg-[var(--primary)] hover:bg-[var(--primary-hov)] text-white font-medium text-sm transition-colors"
+              >
+                Start 14-Day Trial
+              </Link>
             </div>
 
             {/* Agency */}
-            <div className="p-8 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
-              <h3 className="text-2xl font-bold text-[var(--text-1)] mb-2">Agency</h3>
-              <div className="flex items-end gap-1 mb-6">
-                <span className="text-4xl font-black">₹1,499</span><span className="text-[var(--text-3)] mb-1">/month</span>
-              </div>
-              <p className="text-[var(--text-2)] mb-8 pb-8 border-b border-[var(--border)]">For small teams and growing agencies.</p>
-              <ul className="space-y-4 mb-8">
-                {['Everything in Pro', 'Team collaboration', 'Custom branding', 'White-label options', 'Dedicated account manager'].map(f => (
-                  <li key={f} className="flex items-center gap-3 text-[var(--text-2)] font-medium"><CheckCircle2 className="w-5 h-5 text-[var(--primary)]" /> {f}</li>
-                ))}
-              </ul>
-              <Link href="/register" className="block w-full py-3.5 px-4 text-center rounded-xl border-2 border-[var(--border)] text-[var(--text-2)] font-bold hover:border-[var(--text-1)] transition-colors">Contact Sales</Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 11. TESTIMONIALS SECTION */}
-      <section className="py-24 px-6 bg-[var(--surface)] border-y border-[var(--border)]">
-        <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-extrabold mb-16 text-[var(--text-1)]">Loved By Freelancers</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
-            {[
-              { name: 'Rahul M.', role: 'Freelance Developer', init: 'R', color: 'bg-indigo-500/20 text-indigo-400', text: "Soloflow replaced 4 different tools I was paying for. The invoice + time tracking alone saved me ₹3000/month in subscriptions." },
-              { name: 'Priya S.', role: 'UI/UX Designer', init: 'P', color: 'bg-violet-500/20 text-violet-400', text: "I save at least 5 hours every week on admin work. The AI proposal generator is insane — I sent my first proposal in 30 seconds." },
-              { name: 'Arjun K.', role: 'Marketing Consultant', init: 'A', color: 'bg-cyan-500/20 text-cyan-400', text: "My entire invoicing process is automated now. Clients pay online, I get notified, the dashboard updates. Magical." }
-            ].map(t => (
-              <div key={t.name} className="bg-[var(--bg)] p-8 rounded-2xl shadow-sm border border-[var(--border)]">
-                <div className="flex gap-1 text-amber-400 mb-4">
-                  {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-amber-400" />)}
+            <div className="p-7 rounded-xl border border-[var(--border)] bg-[var(--bg)] flex flex-col justify-between">
+              <div>
+                <h3 className="text-lg font-semibold text-[var(--text-1)]">Agency</h3>
+                <div className="flex items-baseline gap-1 mt-3 mb-4">
+                  <span className="text-3xl font-bold font-mono">₹1,499</span>
+                  <span className="text-sm text-[var(--text-3)]">/month</span>
                 </div>
-                <p className="text-[var(--text-2)] font-medium mb-6 leading-relaxed">"{t.text}"</p>
-                <div className="flex items-center gap-4">
-                  <div className={`w-12 h-12 rounded-full ${t.color} flex items-center justify-center font-bold text-xl`}>{t.init}</div>
-                  <div>
-                    <h4 className="font-bold text-[var(--text-1)]">{t.name}</h4>
-                    <p className="text-sm text-[var(--text-3)]">{t.role}</p>
-                  </div>
-                </div>
+                <p className="text-sm text-[var(--text-2)] pb-6 border-b border-[var(--border)]">
+                  Shared workspaces and custom invoice branding for small teams.
+                </p>
+                <ul className="space-y-3 my-6 text-sm text-[var(--text-2)]">
+                  {['Everything in Studio', 'Multi-seat team access', 'Custom invoice branding', 'Priority support'].map((f) => (
+                    <li key={f} className="flex items-center gap-2.5">
+                      <Check className="w-4 h-4 text-[var(--primary)] shrink-0" /> {f}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            ))}
+              <Link
+                href="/register"
+                className="block w-full py-2.5 px-4 text-center rounded-lg border border-[var(--border-hov)] text-[var(--text-1)] font-medium text-sm hover:bg-[var(--surface-2)] transition-colors"
+              >
+                Create Agency Workspace
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 13. FINAL CTA SECTION */}
-      <section className="py-24 px-6 bg-[var(--surface-2)] relative overflow-hidden text-center">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[var(--primary)]/20 rounded-full blur-[120px] pointer-events-none" />
-        <div className="max-w-3xl mx-auto relative z-10">
-          <h2 className="text-4xl md:text-6xl font-extrabold text-[var(--text-1)] mb-6 leading-tight">
-            Stop Managing Tools.<br/>Start Managing Your Business.
-          </h2>
-          <p className="text-xl text-[var(--text-2)] mb-10">Everything freelancers need to stay organized, get paid faster, and grow their business.</p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4 mb-8">
-            {session?.user ? (
-              <Link href="/dashboard" className="px-10 py-4 bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400 text-white rounded-xl font-bold shadow-lg shadow-[var(--primary)]/25 transition-all hover:scale-105 text-lg flex items-center justify-center gap-2">
-                <LayoutDashboard className="w-5 h-5" /> Go to Dashboard
-              </Link>
-            ) : (
-              <Link href="/register" className="px-10 py-4 bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400 text-white rounded-xl font-bold shadow-lg shadow-[var(--primary)]/25 transition-all hover:scale-105 text-lg flex items-center justify-center gap-2">
-                <Rocket className="w-5 h-5" /> Start Free Today
-              </Link>
-            )}
-            <button className="px-10 py-4 bg-transparent border border-[var(--border)] hover:bg-[var(--surface)] text-[var(--text-1)] rounded-xl font-bold transition-all text-lg flex items-center justify-center gap-2">
-              <Phone className="w-5 h-5" /> Book a Demo
-            </button>
+      {/* 6. FOOTER */}
+      <footer className="bg-[var(--bg)] py-12 px-5 sm:px-8">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="flex items-center gap-2.5">
+            <span className="text-base font-bold tracking-tight text-[var(--text-1)]">Soloflow</span>
+            <span className="text-xs font-mono text-[var(--text-3)]">· Client & Billing Ledger</span>
           </div>
-          <p className="text-sm text-[var(--text-3)] font-medium">Free forever plan · No credit card required · Setup in 2 minutes</p>
-        </div>
-      </section>
 
-      {/* 14. FOOTER */}
-      <footer className="bg-[var(--bg)] pt-20 pb-10 px-6 border-t border-[var(--border)]">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-16">
-            <div className="col-span-2">
-              <div className="flex items-center gap-2 mb-4">
-                <Zap className="w-5 h-5 text-[var(--primary)] fill-[var(--primary)]" />
-                <span className="text-xl font-extrabold text-[var(--text-1)]">Soloflow</span>
-              </div>
-              <p className="text-[var(--text-3)] text-sm max-w-xs mb-6">Smart billing and business management for modern freelancers.</p>
-            </div>
-            <div>
-              <h4 className="text-[var(--text-1)] font-bold mb-4 uppercase tracking-wider text-sm">Product</h4>
-              <ul className="space-y-3">
-                {['Dashboard', 'Clients', 'Projects', 'Invoices', 'Time Tracking', 'AI Tools'].map(l => (
-                  <li key={l}><a href="#" className="text-sm text-[var(--text-3)] hover:text-[var(--primary)] transition-colors">{l}</a></li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-[var(--text-1)] font-bold mb-4 uppercase tracking-wider text-sm">Resources</h4>
-              <ul className="space-y-3">
-                {['Documentation', 'Help Center', 'Blog', 'Changelog'].map(l => (
-                  <li key={l}><a href="#" className="text-sm text-[var(--text-3)] hover:text-[var(--primary)] transition-colors">{l}</a></li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-[var(--text-1)] font-bold mb-4 uppercase tracking-wider text-sm">Company</h4>
-              <ul className="space-y-3">
-                {['About Us', 'Contact', 'Privacy Policy', 'Terms of Service'].map(l => (
-                  <li key={l}><a href="#" className="text-sm text-[var(--text-3)] hover:text-[var(--primary)] transition-colors">{l}</a></li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <div className="pt-8 border-t border-[var(--border)] flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-[var(--text-3)] text-sm">© 2026 Soloflow. Built for freelancers, by freelancers.</p>
-            <p className="text-[var(--text-3)] text-sm font-medium">Made in India</p>
+          <div className="flex flex-wrap items-center gap-6 text-sm text-[var(--text-2)]">
+            <Link href="/login" className="hover:text-[var(--text-1)] transition-colors">Sign in</Link>
+            <Link href="/register" className="hover:text-[var(--text-1)] transition-colors">Register</Link>
+            <a
+              href="https://github.com/dev-x-mohit/soloflow"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 hover:text-[var(--text-1)] transition-colors"
+            >
+              GitHub <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
       </footer>
-
     </main>
   )
 }
